@@ -1,0 +1,6 @@
+{
+  "data_root": "REPLACE_WITH_SHARED_DATA_ROOT",
+  "dataset_release": "REPLACE_WITH_RELEASE_ID",
+  "split_manifest": "REPLACE_WITH_FROZEN_MANIFEST_PATH",
+  "output_root": "outputs/runs"
+}

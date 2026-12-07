@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "projects": {
+    "AEF_emb2ts_map": {
+      "profile": "algorithm",
+      "markers": [
+        "sampling/source_pipeline.json",
+        "core/README.md"
+      ],
+      "documents": [
+        {
+          "path": "README.md",
+          "role": "current_status"
+        },
+        {
+          "path": "AGENTS.md",
+          "role": "rules"
+        },
+        {
+          "path": "data/SCHEMA.md",
+          "role": "contract"
+        },
+        {
+          "path": "core/README.md",
+          "role": "active_frozen_and_cross_repo_entries"
+        },
+        {
+          "path": "tests/README.md",
+          "role": "environment_and_test_scopes"
+        }
+      ],
+      "assets": [
+        {
+          "path": "sampling/configs/ncps_fc001_lclu_2018_2024_v1.json",
+          "role": "fixed_experiment_view",
+          "inspect": true,
+          "fields": [
+            "release_id",
+            "output",
+            "years",
+            "product",
+            "inputs.members",
+            "inputs.annual_refs"
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "name": "sampling_tests",
+          "command": "python -m pytest tests/test_sampling_dataset.py --basetemp <new-disposable-run> -p no:cacheprovider",
+          "cwd": ".",
+          "interpreter": "使用 tests/README.md 中该任务已验证的本机解释器",
+          "side_effects": "写入指定测试临时目录；本盘点不执行",
+          "evidence_paths": [
+            "tests/README.md",
+            "tests/test_sampling_dataset.py"
+          ]
+        }
+      ],
+      "validations": [
+        {
+          "path": "sampling/reports/20261207_nine_year_extension_acceptance.json",
+          "inspect": true,
+          "fields": [
+            "release_id",
+            "release_path",
+            "fixed_experiment_view",
+            "shape",
+            "years",
+            "all_pixel_years_valid",
+            "version_homogeneous"
+          ]
+        }
+      ]
+    },
+    "S1-GRiTS": {
+      "profile": "pipeline",
+      "markers": [
+        "src/s1grits/cli.py",
+        "pyproject.toml"
+      ],
+      "documents": [
+        {
+          "path": "README.md",
+          "role": "current_products_and_entries"
+        },
+        {
+          "path": "pyproject.toml",
+          "role": "environment_and_cli",
+          "inspect": true,
+          "fields": [
+            "project.name",
+            "project.requires-python",
+            "project.scripts"
+          ]
+        },
+        {
+          "path": "src/s1grits/canonical_catalog_schema.py",
+          "role": "catalog_contract"
+        },
+        {
+          "path": "config/s1grits_products.yaml",
+          "role": "product_config"
+        },
+        {
+          "path": "src/s1grits/analysis/derive.py",
+          "role": "derivative_lineage"
+        }
+      ],
+      "entries": [
+        {
+          "name": "catalog_doctor",
+          "command": "s1grits catalog doctor (按 CLI help 补充目标参数)",
+          "cwd": ".",
+          "interpreter": "按项目环境文件选择",
+          "side_effects": "须按具体参数核对 cli.py；未执行",
+          "evidence_paths": [
+            "src/s1grits/cli.py",
+            "pyproject.toml"
+          ]
+        }
+      ]
+    },
+    "S2-GRiTS": {
+      "profile": "pipeline",
+      "markers": [
+        "src/s2grits/cli.py",
+        "pyproject.toml"
+      ],
+      "documents": [
+        {
+          "path": "README.md",
+          "role": "resume_delivery_and_integration"
+        },
+        {
+          "path": "pyproject.toml",
+          "role": "environment_and_cli",
+          "inspect": true,
+          "fields": [
+            "project.name",
+            "project.requires-python",
+            "project.scripts"
+          ]
+        },
+        {
+          "path": "environment.yml",
+          "role": "environment"
+        },
+        {
+          "path": "config/provenance_native.example.yaml",
+          "role": "native_groups_contract_example"
+        }
+      ],
+      "entries": [
+        {
+          "name": "pipeline_cli",
+          "command": "s2grits (按 src/s2grits/cli.py 和目标配置选择子命令)",
+          "cwd": ".",
+          "interpreter": "按 environment.yml 选择",
+          "side_effects": "process_pipeline --dry-run 无HTTP；其他参数按实现核对读写",
+          "evidence_paths": [
+            "src/s2grits/cli.py",
+            "README.md"
+          ]
+        }
+      ]
+    },
+    "AEF-GRiTS": {
+      "profile": "pipeline",
+      "markers": [
+        "aef_grits/delivery_validation.py",
+        "pyproject.toml"
+      ],
+      "documents": [
+        {
+          "path": "README.md",
+          "role": "products_native_grid_and_entries"
+        },
+        {
+          "path": "pyproject.toml",
+          "role": "environment_and_cli",
+          "inspect": true,
+          "fields": [
+            "project.name",
+            "project.requires-python",
+            "project.scripts"
+          ]
+        },
+        {
+          "path": ".agents/skills/aef-grits-download/SKILL.md",
+          "role": "canonical_operations"
+        },
+        {
+          "path": "aef_grits/delivery_validation.py",
+          "role": "delivery_validator"
+        }
+      ],
+      "entries": [
+        {
+          "name": "point_extraction",
+          "command": "aef-grits-points --samples <samples.csv> --years <years> --validate-only",
+          "cwd": ".",
+          "interpreter": "按 pyproject.toml 和专用技能选择",
+          "side_effects": "validate-only/plan-only 仍可写小型本地文件；不由盘点执行",
+          "evidence_paths": [
+            "pyproject.toml",
+            ".agents/skills/aef-grits-download/SKILL.md"
+          ]
+        }
+      ]
+    },
+    "GRiTS-Resolver": {
+      "profile": "pipeline",
+      "markers": [
+        "src/grits_resolver/catalog.py",
+        "pyproject.toml"
+      ],
+      "documents": [
+        {
+          "path": "README.md",
+          "role": "units_quality_and_readers"
+        },
+        {
+          "path": "pyproject.toml",
+          "role": "environment_and_cli",
+          "inspect": true,
+          "fields": [
+            "project.name",
+            "project.requires-python",
+            "project.scripts"
+          ]
+        },
+        {
+          "path": "src/grits_resolver/catalog.py",
+          "role": "catalog_and_root_map"
+        },
+        {
+          "path": "src/grits_resolver/s2_quality.py",
+          "role": "quality_pairing_contract"
+        }
+      ],
+      "entries": [
+        {
+          "name": "resolver_cli",
+          "command": "grits-resolver (按 README 选择已有读取入口与 root_map)",
+          "cwd": ".",
+          "interpreter": "按 pyproject.toml 选择",
+          "side_effects": "按具体读取或导出入口核对；未执行",
+          "evidence_paths": [
+            "pyproject.toml",
+            "README.md"
+          ]
+        }
+      ]
+    }
+  }
+}

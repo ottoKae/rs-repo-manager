@@ -1,0 +1,4 @@
+interface:
+  display_name: "遥感科研仓库管理"
+  short_description: "管理遥感管线与算法仓库，关联数据契约、运行入口、验证证据和归档"
+  default_prompt: "请使用 $rs-repo-manager 管理这个遥感数据或算法仓库，按当前需求完成建库、盘点、整理或归档，并核对实际入口与数据证据。"

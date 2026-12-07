@@ -1,0 +1,14 @@
+# New scaffold text uses LF. Existing repositories must inspect sealed hashes first.
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.npy -text
+*.npz -text
+*.parquet -text
+*.tif -text
+*.png -text
+*.pdf -text
