@@ -118,3 +118,7 @@ py -3 -X utf8 .agents/skills/rs-repo-manager/tests/test_repository_tools.py --ru
 ```
 
 Use a new, dedicated test directory. Keep source tests separate from real-data acceptance records. The skill has no upload or remote-publishing function.
+
+## License
+
+This tool uses the [Apache License 2.0](LICENSE). Its license applies to this skill package; it does not automatically change the licenses of managed projects or datasets.

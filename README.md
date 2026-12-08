@@ -118,3 +118,7 @@ py -3 -X utf8 .agents/skills/rs-repo-manager/tests/test_repository_tools.py --ru
 ```
 
 测试目录须是新的独立目录。源码测试和真实数据验收分开保存；技能本身没有上传或远端发布功能。
+
+## 许可证
+
+本工具采用 [Apache License 2.0](LICENSE)。该许可证适用于本技能包，不自动改变所管理项目或数据的许可。
