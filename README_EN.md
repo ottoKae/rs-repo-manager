@@ -1,8 +1,26 @@
-# RS Repo Manager
+<p align="center">
+  <img src="assets/logo.svg" width="224" height="189" alt="RS Repo Manager — project folder, data grid and connected repository nodes">
+</p>
 
-[中文](README.md) | English
+<p align="center"><a href="README.md">中文</a> · English</p>
 
-**This is a repository-management skill for Codex and other coding agents. It helps you organize a remote-sensing project so people and agents can find the data, run the code, locate results, and understand the next task.**
+<p align="center">
+  <strong>Remote-sensing projects, from setup to archive.</strong><br>
+  Clear code entry points. Explicit data contracts. Traceable experiments.
+</p>
+
+<p align="center">
+  <a href="SKILL.md"><img src="https://img.shields.io/badge/Agent-Skill-042566" alt="Coding-agent skill"></a>
+  <a href="#three-common-tasks"><img src="https://img.shields.io/badge/Profiles-Research%20%2B%20Pipeline-FE7402" alt="Research and data-pipeline templates"></a>
+  <a href="#run-the-tools-yourself"><img src="https://img.shields.io/badge/Tools-Python%20stdlib-3776AB" alt="Tools built with the Python standard library"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-042566" alt="Apache License 2.0"></a>
+</p>
+
+<p align="center"><a href="#easiest-way-ask-your-agent">Ask your agent</a> &nbsp;·&nbsp; <a href="#enable-the-skill">Enable the skill</a> &nbsp;·&nbsp; <a href="#run-the-tools-yourself">Run the tools</a></p>
+
+---
+
+**RS Repo Manager is a remote-sensing repository-management skill for Codex and other coding agents.** Describe your task in natural language to create, inspect, or organize research and data-pipeline repositories using the records already in your project.
 
 Use it to start a project or inspect and organize an existing one. Two small scripts create a project skeleton and inventory a repository. The agent handles requested file moves, documentation updates, and experiment archiving.
 

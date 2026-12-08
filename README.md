@@ -1,8 +1,26 @@
-# RS Repo Manager · 遥感科研仓库管理
+<p align="center">
+  <img src="assets/logo.svg" width="224" height="189" alt="RS Repo Manager — project folder, data grid and connected repository nodes">
+</p>
 
-中文 | [English](README_EN.md)
+<p align="center">中文 · <a href="README_EN.md">English</a></p>
 
-**这是一个给 Codex 等 Coding Agent 使用的仓库管理 Skill。它帮助你把遥感项目的代码、数据说明和实验记录整理清楚，让人和 Agent 都知道：数据在哪里、从哪运行、结果在哪里、下一步做什么。**
+<p align="center">
+  <strong>遥感项目，从建库到归档。</strong><br>
+  让代码入口、数据契约与实验记录清楚可追溯。
+</p>
+
+<p align="center">
+  <a href="SKILL.md"><img src="https://img.shields.io/badge/Agent-Skill-042566" alt="Coding-agent skill"></a>
+  <a href="#三种常见任务"><img src="https://img.shields.io/badge/Profiles-Research%20%2B%20Pipeline-FE7402" alt="Research and data-pipeline templates"></a>
+  <a href="#想自己运行工具"><img src="https://img.shields.io/badge/Tools-Python%20stdlib-3776AB" alt="Tools built with the Python standard library"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-042566" alt="Apache License 2.0"></a>
+</p>
+
+<p align="center"><a href="#最简单的用法直接告诉-agent">直接使用</a> &nbsp;·&nbsp; <a href="#怎样启用">怎样启用</a> &nbsp;·&nbsp; <a href="#想自己运行工具">命令行工具</a></p>
+
+---
+
+**RS Repo Manager 是面向 Codex 等 Coding Agent 的遥感科研仓库管理 Skill。** 用自然语言说明目标，它会结合项目现有记录，帮助你新建、检查或整理算法研究与数据管线仓库。
 
 你可以让它新建一个研究项目，也可以让它检查、整理已有项目。它附带两个小工具：一个创建项目目录和说明文件，一个只读盘点已有仓库。具体迁移、文档整理和归档由 Agent 根据你的要求完成。
 
