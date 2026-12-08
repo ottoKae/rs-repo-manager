@@ -26,6 +26,66 @@ Use it to start a project or inspect and organize an existing one. Two small scr
 
 It does not provide a classification model. Asking it to organize a repository does not automatically start downloads, training, or a GitHub push.
 
+## What initialization creates
+
+Choose **algorithm research (`algorithm`, the default)** or a **data pipeline (`pipeline`)** when starting a project. These trees show the actual initializer output; explanatory `README.md` files inside subdirectories are omitted.
+
+**Research template** · For classification, regression, segmentation, and change detection, organized around data, core methods, sampling, benchmarks, and ablations.
+
+```text
+forest-study/
+├── README.md                 # Objectives, current status, and entry points
+├── README_EN.md              # English project guide
+├── AGENTS.md                 # Agent collaboration rules and boundaries
+├── .gitattributes            # Line endings and binary-file handling
+├── .gitignore                # Data, outputs, and local configuration rules
+├── configs/
+│   └── paths.example.json    # Example data and output paths
+├── data/
+│   ├── SCHEMA.md             # Shapes, units, grids, labels, and indices
+│   ├── raw/                  # Raw-data location notes; originals stay read-only
+│   └── processed/            # Derived-data and version notes
+├── core/                     # Reusable algorithms, readers, and metrics
+├── sampling/                 # Sampling, spatial/temporal splits, member lists
+├── benchmark/                # Shared evaluation protocol for methods and baselines
+├── ablation/                 # Single-factor experiments and configuration notes
+├── tests/                    # Test source and small synthetic fixtures
+├── docs/                     # Methods, plans, logs, and archive navigation
+└── outputs/                  # Artifacts by run-id; artifacts excluded from Git
+```
+
+Initialization creates directories, documentation, and an example path configuration. **Models, data loading, sampling, and evaluation code still need to be implemented**; directories such as `core/` initially contain only guidance. Shared data stays at its existing root and is referenced through configuration.
+
+<details>
+<summary><strong>Data-pipeline template · Expand to view the initial structure</strong></summary>
+
+With `--profile pipeline`, `src/` holds production and reading modules, alongside configuration, data contracts, tests, and run records.
+
+```text
+native-cube/
+├── README.md                 # Products, status, and production/reading entry points
+├── README_EN.md              # English project guide
+├── AGENTS.md                 # Data, execution, and delivery rules
+├── .gitattributes            # Line endings and binary-file handling
+├── .gitignore                # Data, outputs, and local configuration rules
+├── configs/
+│   └── paths.example.json    # Example data and output paths
+├── data/
+│   ├── SCHEMA.md             # Product identity, grids, units, and reading contract
+│   ├── raw/                  # Original sources and archive locations
+│   └── processed/            # Derived products and parent-version notes
+├── src/                      # Production and readers under the actual package name
+├── tests/                    # Structural checks and consumer integration tests
+├── docs/                     # Plans, contracts, records, and archive navigation
+└── outputs/                  # Run and acceptance artifacts; excluded from Git
+```
+
+The pipeline template also starts with guidance and configuration; production, reading, and validation entry points remain to be implemented.
+
+</details>
+
+See the [research template](assets/repository/README.md), [pipeline template](assets/pipeline/README.md), or [initialization commands](#run-the-tools-yourself). Existing projects keep their actual package names, data locations, and entry points, with changes tailored to the task.
+
 ## Easiest way: ask your agent
 
 Replace “project path” with your repository location:
